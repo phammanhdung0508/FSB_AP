@@ -11,6 +11,7 @@ import {
   ClipboardList,
   Video,
 } from "lucide-react";
+import { sanitizeUrl } from "../utils/security";
 import { AssignmentDetail } from "./AssignmentDetail";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import {
@@ -298,7 +299,7 @@ function ActiveClassCard({
             {/* Join Meeting Button for Online Classes */}
             {classItem.isOnline && classItem.meetingUrl && (
               <a
-                href={classItem.meetingUrl}
+                href={sanitizeUrl(classItem.meetingUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#155dfc] text-white px-6 py-2 rounded-lg hover:bg-[#0d4acf] transition-colors"
