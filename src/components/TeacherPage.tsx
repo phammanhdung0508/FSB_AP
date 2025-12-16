@@ -18,6 +18,7 @@ import {
   UserCheck,
   Save,
 } from "lucide-react";
+import { sanitizeUrl } from "../utils/security";
 
 // Mock data for teacher's classes
 const teacherClassesData = [
@@ -546,7 +547,7 @@ export function TeacherPage() {
             </div>
             {selectedClass.isOnline && selectedClass.meetingUrl && (
               <a
-                href={selectedClass.meetingUrl}
+                href={sanitizeUrl(selectedClass.meetingUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 bg-[#155dfc] text-white px-4 py-2 rounded-lg hover:bg-[#0d4acf] transition-colors"
