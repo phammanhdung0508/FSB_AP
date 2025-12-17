@@ -84,7 +84,7 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart=${JSON.stringify(id)}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
@@ -96,7 +96,8 @@ ${colorConfig
 }
 `,
           )
-          .join("\n"),
+          .join("\n")
+          .replace(/<\/style>/g, "<\\/style>"),
       }}
     />
   );
